@@ -103,7 +103,7 @@ export const profile = {
     { label: "GitHub", href: "https://github.com/WickTech", handle: "WickTech" },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/rishabh-verma-",
+      href: "https://www.linkedin.com/in/rishabh-verma-a27020112/",
       handle: "Rishabh Verma",
     },
     {
