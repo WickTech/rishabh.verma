@@ -63,7 +63,7 @@ export const projects: Project[] = [
       "Kalakaarian connects brands with authentic creators and runs the entire collaboration end to end — discovery, a seven-stage campaign workflow, cart and checkout, an escrow wallet, PDF invoices, and real Instagram analytics. It's a full two-sided marketplace running live on real payments.",
     role: "Solo founder & full-stack engineer",
     year: "2026",
-    stack: ["React", "Vite", "TypeScript", "Supabase", "Razorpay", "Vercel"],
+    stack: ["React", "Vite", "TypeScript", "Express", "Supabase", "Razorpay"],
     status: "live",
     highlights: [
       "Full 7-stage campaign workflow with cart, checkout, and PDF invoices",
@@ -149,56 +149,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "skyline",
-    image: { src: "/projects/skyline.webp", alt: "Skyline showing current weather and air quality for London" },
-    name: "Skyline",
-    tagline: "One search — current weather and air quality, anywhere.",
-    description:
-      "Skyline is a clean single-search weather and air-quality dashboard. Type a city, get the current conditions, a five-day forecast, and a live air-quality index in one view. Born from merging two earlier apps (WeatherNow + AirNow) into one focused product.",
-    role: "Frontend engineer",
-    year: "2025",
-    stack: ["React", "OpenWeatherMap", "WAQI", "CSS"],
-    status: "oss",
-    highlights: [
-      "Single-search current weather + 5-day forecast",
-      "Live air-quality index from the WAQI network",
-      "Recent-search memory persisted locally",
-      "Lightweight, zero-framework-bloat CRA build",
-    ],
-    links: {
-      live: "https://skyline-ten-jet.vercel.app",
-      github: "https://github.com/WickTech/Skyline",
-    },
-    featured: false,
-    tint: "blue",
-  },
-  {
-    slug: "axion",
-    spec: "session → worktree → diff → approve → merge",
-    name: "Axion",
-    tagline:
-      "Mission control for AI coding agents: isolated worktrees, diff review, approval-gated merges.",
-    description:
-      "Axion is a local-first mission control for AI coding agents. It runs real terminals in the browser (node-pty over WebSockets), gives every session its own git worktree and branch, shows you the exact diff, and merges only what you approve — bound to a hash of the reviewed diff, with an optional verify command and an audit log. Includes a Mission Control dashboard, session notifications and a task board. Formerly AI-Orc.",
-    role: "Full-stack engineer",
-    year: "2026",
-    stack: ["Next.js", "TypeScript", "xterm.js", "node-pty", "WebSocket"],
-    status: "oss",
-    highlights: [
-      "Real terminals in the browser (node-pty + ws on a custom server)",
-      "One git worktree + branch per agent session; your checkout is never touched",
-      "Approval-gated merge bound to a hash of the reviewed diff, optional verify gate, audit log",
-      "Hardened for localhost: Host/Origin checks, optional token sign-in, threat model in SECURITY.md",
-    ],
-    links: { github: "https://github.com/WickTech/axion" },
-    featured: true,
-    tint: "rose",
-  },
-
-  /* ---------------------------------------------------------------- */
-  /*  MORE PROJECTS                                                   */
-  /* ---------------------------------------------------------------- */
-  {
     slug: "nimbus-ai",
     image: { src: "/projects/nimbus-ai.webp", alt: "Nimbus AI landing page: 'Ship an AI product, not boilerplate'" },
     name: "Nimbus AI",
@@ -208,7 +158,7 @@ export const projects: Project[] = [
       "Nimbus is the part everyone rebuilds when shipping an AI product: auth, persistence, streaming responses, and a way to charge for tokens without losing money. Small enough to read in one sitting, wired the way a real SaaS would be.",
     role: "Author",
     year: "2025",
-    stack: ["Next.js", "NextAuth v5", "Prisma", "Vercel AI SDK"],
+    stack: ["Next.js", "TypeScript", "NextAuth v5", "Prisma", "Vercel AI SDK", "Stripe"],
     status: "oss",
     highlights: [
       "Token-by-token streaming chat via the Vercel AI SDK",
@@ -219,8 +169,30 @@ export const projects: Project[] = [
       live: "https://nimbus-ai-sandy.vercel.app",
       github: "https://github.com/WickTech/nimbus-ai",
     },
-    featured: false,
+    featured: true,
     tint: "blue",
+  },
+  {
+    slug: "logipilot",
+    image: { src: "/projects/logipilot.webp", alt: "LogiPilot merchant portal home page: 'Always moving forward'" },
+    name: "LogiPilot",
+    tagline:
+      "Self-serve shipping MVP for small Indian businesses to ship anywhere.",
+    description:
+      "A pivot of an internal courier tool into a self-serve product: small businesses get a prepaid wallet, a local rate engine, booking with AWB/label generation, and simulated tracking — built on a swappable courier-provider interface for real integrations later.",
+    role: "Product & engineering",
+    year: "2026",
+    stack: ["React", "Vite", "Express", "Supabase", "Razorpay"],
+    status: "live",
+    highlights: [
+      "Merchant accounts + prepaid wallet (real Razorpay test flow)",
+      "Local rate engine, booking, AWB/label generation",
+      "Swappable courier-provider interface (mock → real)",
+    ],
+    // GitHub omitted: the LogiPilot repo is private.
+    links: { live: "https://logipilot-lac.vercel.app" },
+    featured: true,
+    tint: "sand",
   },
   {
     slug: "lumen-rag",
@@ -232,7 +204,7 @@ export const projects: Project[] = [
       "Most RAG demos stop at 'it answered my question.' Lumen treats retrieval as the engineering problem it is, shipping an evaluation harness so you can prove recall@5 went up when you change chunking, embeddings, or reranking. Runs 100% offline with no API key.",
     role: "Author",
     year: "2025",
-    stack: ["Python", "FastAPI", "Vector search"],
+    stack: ["Python", "FastAPI", "BM25 + vector search", "Hugging Face"],
     status: "oss",
     highlights: [
       "Ingest → retrieve → answer with citations",
@@ -245,69 +217,6 @@ export const projects: Project[] = [
     },
     featured: true,
     tint: "sand",
-  },
-  {
-    slug: "autoflow",
-    spec: "scrape → filter → dedup → summarize → publish",
-    name: "autoflow",
-    tagline:
-      "Pluggable content-automation pipeline, described in a tiny YAML file.",
-    description:
-      "scrape → filter → dedup → summarize → publish, configured declaratively. Point autoflow at any RSS/Atom feed and it builds a daily AI-news digest, posts it to Slack, and never repeats a story — all on a schedule via GitHub Actions, with no glue code.",
-    role: "Author",
-    year: "2025",
-    stack: ["Python", "GitHub Actions", "YAML"],
-    status: "oss",
-    highlights: [
-      "Declarative source → transform → sink pipeline",
-      "Dedup + scheduled runs via GitHub Actions",
-      "Runs offline with a deterministic extractive summarizer",
-    ],
-    links: { github: "https://github.com/WickTech/autoflow" },
-    featured: false,
-    tint: "sage",
-  },
-  {
-    slug: "logipilot",
-    image: { src: "/projects/logipilot.webp", alt: "LogiPilot merchant portal home page: 'Always moving forward'" },
-    name: "LogiPilot",
-    tagline:
-      "Self-serve shipping MVP for small Indian businesses to ship anywhere.",
-    description:
-      "A pivot of an internal courier tool into a self-serve product: small businesses get a prepaid wallet, a local rate engine, booking with AWB/label generation, and simulated tracking — built on a swappable courier-provider interface for real integrations later.",
-    role: "Product & engineering",
-    year: "2026",
-    stack: ["React", "Express", "Supabase", "Razorpay"],
-    status: "wip",
-    highlights: [
-      "Merchant accounts + prepaid wallet (real Razorpay test flow)",
-      "Local rate engine, booking, AWB/label generation",
-      "Swappable courier-provider interface (mock → real)",
-    ],
-    links: { live: "https://logipilot-lac.vercel.app" },
-    featured: false,
-    tint: "sand",
-  },
-  {
-    slug: "reddit-keyword-bot",
-    spec: "comment → keyword match → reply once",
-    name: "Reddit Keyword Bot",
-    tagline:
-      "A Reddit (Devvit) bot that watches subreddits for keywords.",
-    description:
-      "A Reddit app built on the Devvit platform that monitors subreddits for configured keywords and reacts in real time — a compact, typed automation that lives inside Reddit's own app framework.",
-    role: "Author",
-    year: "2025",
-    stack: ["TypeScript", "Devvit", "Reddit API"],
-    status: "oss",
-    highlights: [
-      "Real-time subreddit keyword monitoring",
-      "Built on Reddit's Devvit app platform",
-      "Typed, test-covered automation",
-    ],
-    links: { github: "https://github.com/WickTech/RedBot" },
-    featured: false,
-    tint: "rose",
   },
   {
     slug: "walletd",
@@ -331,48 +240,10 @@ export const projects: Project[] = [
     featured: true,
     tint: "sage",
   },
-  {
-    slug: "stocky",
-    spec: "5y daily prices → Random Forest → direction + confidence",
-    name: "stocky",
-    tagline:
-      "Local ML signals for Indian equities & forex, with a Claude risk-manager co-pilot.",
-    description:
-      "stocky pulls five years of price history, engineers technical features, trains a per-ticker Random Forest, backtests it, and writes plain-text context files that a Claude Project turns into risk-first trade plans. Educational use only, not financial advice.",
-    role: "Author",
-    year: "2026",
-    stack: ["Python", "scikit-learn", "yfinance", "Claude"],
-    status: "oss",
-    highlights: [
-      "Per-ticker Random Forest with backtesting on 5y daily data",
-      "Technical features (RSI, SMA, returns) → next-day direction + confidence",
-      "Claude co-pilot governed by project instructions, risk-first by design",
-    ],
-    links: { github: "https://github.com/WickTech/stocky" },
-    featured: false,
-    tint: "rose",
-  },
-  {
-    slug: "twinz-ai-studio",
-    spec: "script → voice → lip-sync → captions → review",
-    name: "Twinz AI Studio",
-    tagline:
-      "Consented AI avatars and human-reviewed Shorts/Reels in English, Hindi and more.",
-    description:
-      "Create a consenting creator's AI avatar once, then turn scripts into vertical Shorts/Reels in their face and voice. Every video carries an AI label and watermark, goes through human review, and nothing auto-posts. Built to plug into Kalakaarian later. Source is private.",
-    role: "Product & engineering",
-    year: "2026",
-    stack: ["Python", "Lip-sync", "TTS", "FFmpeg"],
-    status: "wip",
-    highlights: [
-      "Consent-first avatar + cloned-voice pipeline with revoke-and-delete",
-      "Script → voice → lip-sync → captions → AI label & watermark → review",
-      "Swappable lip-sync and TTS engine adapters; English, Hindi, Hinglish",
-    ],
-    links: {},
-    featured: false,
-    tint: "blue",
-  },
+
+  /* ---------------------------------------------------------------- */
+  /*  MORE PROJECTS                                                   */
+  /* ---------------------------------------------------------------- */
   {
     slug: "samya",
     image: { src: "/projects/samya.webp", alt: "Sāmya cloud kitchen home page with menu and WhatsApp order buttons" },
@@ -390,6 +261,50 @@ export const projects: Project[] = [
       "Auto-deploys to production on every push to main",
     ],
     links: { live: "https://samya-tawny.vercel.app" },
+    featured: false,
+    tint: "sage",
+  },
+  {
+    slug: "axion",
+    spec: "session → worktree → diff → approve → merge",
+    name: "Axion",
+    tagline:
+      "Mission control for AI coding agents: isolated worktrees, diff review, approval-gated merges.",
+    description:
+      "Axion is a local-first mission control for AI coding agents. It runs real terminals in the browser (node-pty over WebSockets), gives every session its own git worktree and branch, shows you the exact diff, and merges only what you approve — bound to a hash of the reviewed diff, with an optional verify command and an audit log. Includes a Mission Control dashboard, session notifications and a task board. Formerly AI-Orc.",
+    role: "Full-stack engineer",
+    year: "2026",
+    stack: ["Next.js", "TypeScript", "xterm.js", "node-pty", "WebSocket"],
+    status: "oss",
+    highlights: [
+      "Real terminals in the browser (node-pty + ws on a custom server)",
+      "One git worktree + branch per agent session; your checkout is never touched",
+      "Approval-gated merge bound to a hash of the reviewed diff, optional verify gate, audit log",
+      "Hardened for localhost: Host/Origin checks, optional token sign-in, threat model in SECURITY.md",
+    ],
+    links: { github: "https://github.com/WickTech/axion" },
+    featured: false,
+    tint: "rose",
+  },
+  {
+    slug: "hookrelay",
+    spec: "accept → 202 → retry with backoff → dead-letter",
+    name: "hookrelay",
+    tagline:
+      "Durable webhook relay in Go: accept instantly, deliver reliably, replay what failed.",
+    description:
+      "hookrelay sits between webhook producers and the services that receive them. It answers 202 at once, stores each event in an embedded bbolt database, and retries delivery with exponential backoff and jitter. Events that run out of attempts land in a dead-letter queue you can replay or discard. It ships as a single binary with no external infrastructure.",
+    role: "Author",
+    year: "2026",
+    stack: ["Go", "bbolt", "Prometheus", "Docker"],
+    status: "oss",
+    highlights: [
+      "202 Accepted immediately; delivery retried with exponential backoff and jitter",
+      "HMAC-SHA256 signature verification per target",
+      "Dead-letter queue with replay and discard APIs",
+      "Bearer-protected admin API and Prometheus metrics; single binary, embedded DB",
+    ],
+    links: { github: "https://github.com/WickTech/hookrelay" },
     featured: false,
     tint: "sage",
   },

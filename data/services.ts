@@ -28,7 +28,7 @@ export const SERVICES: Service[] = [
     blurb:
       "Streaming chat, retrieval-augmented answers with citations and an evaluation harness, or scheduled LLM pipelines.",
     timeline: "2–4 weeks",
-    proof: "Nimbus AI, Lumen RAG, autoflow",
+    proof: "Nimbus AI, Lumen RAG, Atlas",
     items: ["LLMs & RAG", "Vercel AI SDK", "Evals & fallbacks"],
   },
   {
@@ -36,7 +36,7 @@ export const SERVICES: Service[] = [
     blurb:
       "Razorpay checkout, wallets and escrow, idempotent REST APIs and webhooks that stay correct under retries.",
     timeline: "3–5 weeks",
-    proof: "Kalakaarian, walletd",
+    proof: "Kalakaarian, walletd, hookrelay",
     items: ["Razorpay", "Ledgers & webhooks", "REST API design"],
   },
 ];
