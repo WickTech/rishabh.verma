@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
     return [
       // Axion was formerly AI-Orc; keep old links working
       { source: "/projects/ai-orc", destination: "/projects/axion", permanent: true },
+      // Projects taken off the site; send old links to the home page
+      ...["skyline", "autoflow", "reddit-keyword-bot", "stocky", "twinz-ai-studio"].map(
+        (slug) => ({ source: `/projects/${slug}`, destination: "/#work", permanent: false }),
+      ),
     ];
   },
 };
