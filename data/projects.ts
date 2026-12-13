@@ -277,7 +277,7 @@ export const projects: Project[] = [
       "A pivot of an internal courier tool into a self-serve product: small businesses get a prepaid wallet, a local rate engine, booking with AWB/label generation, and simulated tracking — built on a swappable courier-provider interface for real integrations later.",
     role: "Product & engineering",
     year: "2026",
-    stack: ["React", "Express", "MongoDB", "Razorpay"],
+    stack: ["React", "Express", "Supabase", "Razorpay"],
     status: "wip",
     highlights: [
       "Merchant accounts + prepaid wallet (real Razorpay test flow)",
