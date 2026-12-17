@@ -64,7 +64,7 @@ export function Hero() {
                     <a href="https://kalakaarian.com" target="_blank" rel="noopener">
                       Kalakaarian ↗
                     </a>
-                    <span>Live creator marketplace, solo founder</span>
+                    <span>Live creator marketplace, co-founder and sole engineer</span>
                   </dd>
                 </div>
                 <div>

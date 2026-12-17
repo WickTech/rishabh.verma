@@ -56,7 +56,7 @@ export const profile = {
   // Work history — shown as the Experience timeline (newest first)
   experience: [
     {
-      role: "Founder",
+      role: "Co-founder",
       org: "Kalakaarian",
       period: "2026 — Present",
       location: "Durg, India",

@@ -61,7 +61,7 @@ export const projects: Project[] = [
       "India's AI-powered influencer–brand marketplace, live in production.",
     description:
       "Kalakaarian connects brands with authentic creators and runs the entire collaboration end to end — discovery, a seven-stage campaign workflow, cart and checkout, an escrow wallet, PDF invoices, and real Instagram analytics. It's a full two-sided marketplace running live on real payments.",
-    role: "Solo founder & full-stack engineer",
+    role: "Co-founder & sole full-stack engineer",
     year: "2026",
     stack: ["React", "Vite", "TypeScript", "Express", "Supabase", "Razorpay"],
     status: "live",
